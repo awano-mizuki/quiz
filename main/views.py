@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 
 
 def index(request):
@@ -11,4 +11,16 @@ def make(request):
     return render()
 
 def quiz_delete(request):
+    return redirect()
+
+def account(request):
+    return render()
+
+def signup(request):
+    return render()
+
+def login(request):
+    return render()
+
+def logout(request):
     return render()
