@@ -1,0 +1,33 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="main/caa/index.css">
+{% endblock %}
+
+{% block extra_js %}
+<script src="main/ja/index.js"></script>
+{% endblock %}
+
+{% block header_title %}
+ホーム
+{% endblock %}
+
+
+{% block content %}
+<section class="hero">
+    <h1>みんなからの問題</h1>
+    <strong>WORLD QUIZ</strong>
+    <p>全部解けるかな？</p>
+    <div class="sort-tabs">
+        <button type="button" class="sort-tab{% if sort == 'new' %} is-active{% endif %}" data-sort="new">新しい順</button>
+        <button type="button" class="sort-tab{% if sort == 'popular' %} is-active{% endif %}" data-sort="popular">人気順</button>
+        <button type="button" class="sort-tab{% if sort == 'old' %} is-active{% endif %}" data-sort="old">古い順</button>
+    </div>
+</section>
+<section class="feed">
+    {% for quiz in quizzes %}
+    {% empty %}
+    {% endfor %}
+</section>
+{% endblock %}

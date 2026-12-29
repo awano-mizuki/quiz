@@ -1,0 +1,323 @@
+:root {
+    color-scheme: light;
+    font-family: "Avenir Next", Avenir, "Noto Sans JP", "Hiragino Sans", Meiryo, sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    --page: #f5f7fb;
+    --surface: #ffffff;
+    --surface-soft: #eef2ff;
+    --text: #20243a;
+    --muted: #70768c;
+    --line: #e2e6f0;
+    --accent: #6258e8;
+    --accent-strong: #4e45cf;
+    --accent-soft: #eeedff;
+    --shadow: 0 12px 36px rgb(34 39 76 / 8%);
+    background: var(--page);
+}
+
+:root.dark-mode {
+    color-scheme: dark;
+    --page: #121522;
+    --surface: #1c2030;
+    --surface-soft: #252a40;
+    --text: #f1f2fa;
+    --muted: #a4abc1;
+    --line: #34394e;
+    --accent: #a49cff;
+    --accent-strong: #c0bbff;
+    --accent-soft: #302d52;
+    --shadow: 0 14px 38px rgb(0 0 0 / 24%);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 12% 0%, rgb(111 100 245 / 10%), transparent 34rem),
+        var(--page);
+    line-height: 1.65;
+    transition: color 180ms ease, background-color 180ms ease;
+}
+
+a {
+    color: var(--accent-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+a:hover {
+    color: var(--accent);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button,
+input[type="submit"] {
+    min-height: 42px;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--text);
+    background: var(--surface);
+    cursor: pointer;
+    transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+
+button:hover,
+input[type="submit"]:hover {
+    transform: translateY(-1px);
+    border-color: var(--accent);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--accent) 38%, transparent);
+    outline-offset: 2px;
+}
+
+header {
+    position: sticky;
+    z-index: 10;
+    top: 0;
+    display: flex;
+    min-height: 76px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 0.8rem clamp(1rem, 5vw, 4.5rem);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    box-shadow: 0 4px 20px rgb(34 39 76 / 4%);
+    backdrop-filter: blur(16px);
+}
+
+.site-logo {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--text);
+    font-size: 1.2rem;
+    font-weight: 850;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+}
+
+.site-logo::before {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 13px;
+    color: white;
+    background: linear-gradient(145deg, #8178ff, #584bd9);
+    box-shadow: 0 5px 12px rgb(98 88 232 / 28%);
+    content: "?";
+    font-size: 1.3rem;
+    letter-spacing: 0;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.55rem;
+}
+
+header nav > a {
+    padding: 0.55rem 0.8rem;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+header nav > a:hover {
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+}
+
+header nav form {
+    margin: 0;
+}
+
+header nav button {
+    min-height: 38px;
+    padding: 0.4rem 0.8rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+#share-btn,
+header nav > a[href*="make"] {
+    border-color: transparent;
+    color: #fff;
+    background: linear-gradient(135deg, #756cf3, #5c51dc);
+    box-shadow: 0 5px 14px rgb(98 88 232 / 20%);
+}
+
+#share-btn:hover,
+header nav > a[href*="make"]:hover {
+    color: #fff;
+    background: linear-gradient(135deg, #665ce8, #4f45ce);
+}
+
+.settings-button {
+    margin-left: 0.25rem;
+}
+
+.settings-menu {
+    position: absolute;
+    top: calc(100% - 0.25rem);
+    right: clamp(1rem, 5vw, 4.5rem);
+    min-width: 210px;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.settings-menu[hidden] {
+    display: none;
+}
+
+.theme-setting {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.theme-setting input {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--accent);
+}
+
+main {
+    width: min(100% - 2rem, 1080px);
+    min-height: calc(100vh - 76px);
+    margin: 0 auto;
+    padding: clamp(2rem, 6vw, 5rem) 0;
+}
+
+main > h1,
+main > h2 {
+    letter-spacing: -0.035em;
+    line-height: 1.25;
+}
+
+main > h1 {
+    margin-top: 0;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+main > form {
+    display: grid;
+    gap: 1rem;
+    max-width: 620px;
+    padding: clamp(1.25rem, 4vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+main input:not([type="checkbox"]):not([type="radio"]),
+main select,
+main textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    color: var(--text);
+    background: var(--surface);
+}
+
+main textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+main input[type="submit"],
+main button[type="submit"] {
+    justify-self: start;
+    border-color: transparent;
+    color: #fff;
+    background: linear-gradient(135deg, #756cf3, #5c51dc);
+    font-weight: 700;
+}
+
+main input[type="submit"]:hover,
+main button[type="submit"]:hover {
+    background: linear-gradient(135deg, #665ce8, #4f45ce);
+}
+
+@media (max-width: 640px) {
+    header {
+        position: relative;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.6rem;
+        padding: 0.8rem 1rem;
+    }
+
+    header nav {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+    }
+
+    header nav > a {
+        padding: 0.45rem 0.6rem;
+        font-size: 0.86rem;
+    }
+
+    header nav button {
+        font-size: 0.86rem;
+    }
+
+    .settings-menu {
+        top: auto;
+        right: 1rem;
+    }
+
+    main {
+        min-height: calc(100vh - 125px);
+        padding-top: 2rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
