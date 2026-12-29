@@ -1,3 +1,16 @@
+from django.contrib.auth.models import AbstractUser
 from django.db import models
 
-# Create your models here.
+
+class User(AbstractUser):
+    pass
+
+class Quiz(models.Model):
+    user = models.ForeignKey(User, related_name="quizs")
+    content = models.CharField(max_length=50)
+    photo = models.ImageField(
+        verbose_name="添付画像", upload_to="posts/", null=True, blank=True
+    )
+    created_at = models.DateTimeField(verbose_name="投稿日時")
+    class Meta:
+        ordering = ["-created_at"]
