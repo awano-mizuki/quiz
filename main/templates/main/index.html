@@ -27,7 +27,18 @@
 </section>
 <section class="feed">
     {% for quiz in quizzes %}
+        <div class="quiz-card">
+            <img src="{{ user.user_image.url }}" alt="{{ quiz.user.username }}さんのプロフィール画像">
+            <a href="{% url 'account' user_id %}">{{ quiz.user.username }}</a>
+            <a href="{% url 'quiz' quiz_id %}">{{ quiz.content }}</a>
+            {% if post.photo %}
+                <div class="post-card__body">
+                    <img src="{{ post.photo.url }}" alt="{{ quiz.user.username }}さんの投稿画像">
+                </div>
+            {% endif %}
+        </div>
     {% empty %}
+        <p>まだ問題がありません。</p>
     {% endfor %}
 </section>
 {% endblock %}

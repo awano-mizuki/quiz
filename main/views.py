@@ -1,8 +1,14 @@
-from django.shortcuts import render, redirect
-
+from django.shortcuts import get_object_or_404, render, redirect
+from models import User, Quiz
 
 def index(request):
-    return render()
+    quizzes = Quiz.objects.filter(is_deleted=False)
+    user = User.objects.filter(is_delete=False)
+    context = {
+        "quizzes": quizzes,
+        "user": user
+    }
+    return render(request, "main/index.html", context)
 
 def quiz(request):
     return render()
