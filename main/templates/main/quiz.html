@@ -2,4 +2,19 @@
 {% load static %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% url 'quiz.css' %}"
+<link rel="stylesheet" href="{% static 'main/css/quiz.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'main/js/quiz.js' %}"></script>
+{% endblock %}
+
+{% block header_title %}
+{{ quiz.user.username }}からの問題
+{% endblock %}
+
+{% block content %}
+{% for quiz in quizzes %}
+
+{% endfor %}
+{% endblock %}

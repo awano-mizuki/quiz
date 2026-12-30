@@ -16,5 +16,6 @@ class Quiz(models.Model):
     )
     created_at = models.DateTimeField(verbose_name="投稿日時", auto_now_add=True)
     is_deleted = models.BooleanField(verbose_name="削除済み", default=False)
+    view_count = models.PositiveIntegerField(default=0)
     class Meta:
         ordering = ["-created_at"]

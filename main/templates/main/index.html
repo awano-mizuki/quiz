@@ -2,11 +2,11 @@
 {% load static %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="main/caa/index.css">
+<link rel="stylesheet" href="{% static 'main/css/index.css' %}">
 {% endblock %}
 
 {% block extra_js %}
-<script src="main/ja/index.js"></script>
+<script src="{% static 'main/js/index.js' %}"></script>
 {% endblock %}
 
 {% block header_title %}
@@ -36,6 +36,7 @@
                     <img src="{{ post.photo.url }}" alt="{{ quiz.user.username }}さんの投稿画像">
                 </div>
             {% endif %}
+            <time datetime="{{ quiz.crateated_at|date:'c' }}">{{ post.created_at|"Y年n月j日 H:i" }}</time>
         </div>
     {% empty %}
         <p>まだ問題がありません。</p>
